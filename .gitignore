@@ -20,3 +20,6 @@ ml/artifacts/*.joblib
 *.log
 .DS_Store
 .vscode/
+# build caches
+frontend/.vite/
+*.tsbuildinfo
