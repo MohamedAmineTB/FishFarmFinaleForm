@@ -33,6 +33,19 @@ No API key is needed: the assistant then runs in **demo mode**. It calls the sam
 answers from templates. For free-form answers, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=...`, and
 run `docker compose up` again.
 
+## Put it online (free)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MohamedAmineTB/FishFarmFinaleForm)
+
+`deploy/Dockerfile` packs the whole app (PostgreSQL with pgvector, the API, the pipeline and the website) into one
+container that fits in 512 MB, and `render.yaml` describes the free Render service. Press the button, sign in to
+Render with GitHub and press **Apply**. The assistant runs in demo mode unless you add `ANTHROPIC_API_KEY` in the
+service's environment. The same image runs on any Docker host:
+
+```bash
+docker build -f deploy/Dockerfile -t fishfarm . && docker run -p 10000:10000 fishfarm
+```
+
 ## What it does
 
 - **Owner:** a live overview (open alerts, today's three actions, profit), basins with live gauges and 24-hour
