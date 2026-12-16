@@ -83,6 +83,89 @@ T = {
         "fr": "Cela concerne le technicien, pas l'ouvrier de garde.",
         "ar": "هذا من اختصاص الفني وليس العامل المناوب.",
     },
+    "o2_fine": {
+        "en": "It stayed above the warning level, so no action is needed tonight.",
+        "fr": "Il est resté au-dessus du seuil d'alerte, donc rien à faire cette nuit.",
+        "ar": "بقي فوق حد التحذير، لذا لا حاجة لأي إجراء الليلة.",
+    },
+    "kb_en_note": {
+        "en": "",
+        "fr": " (Extrait en anglais de la source.)",
+        "ar": " (مقتطف باللغة الإنجليزية من المصدر.)",
+    },
+    "status_basin": {
+        "en": "**{basin}** ({species}): status **{status}**. Oxygen {o2} mg/L ({sat}% of saturation), temperature {temp} °C, pH {ph}.",
+        "fr": "**{basin}** ({species}) est **{status}**. Oxygène {o2} mg/L ({sat} % de saturation), température {temp} °C, pH {ph}.",
+        "ar": "حالة **{basin}** ({species}): **{status}**. الأكسجين {o2} ملغ/لتر ({sat}% من التشبع)، الحرارة {temp} °م، الحموضة {ph}.",
+    },
+    "status_ok_ranges": {
+        "en": "All three readings are inside the safe range for this species.",
+        "fr": "Les trois mesures sont dans la plage sûre pour cette espèce.",
+        "ar": "القراءات الثلاث ضمن النطاق الآمن لهذا النوع.",
+    },
+    "status_out": {
+        "en": "Outside the safe range: {items}.",
+        "fr": "Hors de la plage sûre : {items}.",
+        "ar": "خارج النطاق الآمن: {items}.",
+    },
+    "status_alerts": {
+        "en": "Open alerts: {items}.",
+        "fr": "Alertes ouvertes : {items}.",
+        "ar": "تنبيهات مفتوحة: {items}.",
+    },
+    "status_no_alerts": {
+        "en": "No open alerts on this basin.",
+        "fr": "Aucune alerte ouverte sur ce bassin.",
+        "ar": "لا توجد تنبيهات مفتوحة في هذا الحوض.",
+    },
+    "status_pred": {
+        "en": "The oxygen model gives a **{pct}% chance** of {event} (estimate).",
+        "fr": "Le modèle d'oxygène estime à **{pct} %** le risque de {event} (estimation).",
+        "ar": "يقدّر نموذج الأكسجين احتمال {event} بنسبة **{pct}%** (تقدير).",
+    },
+    "status_no_data": {
+        "en": "**{basin}** has no live readings yet. Its probes start reporting once the pipeline is running.",
+        "fr": "**{basin}** n'a pas encore de mesures. Ses sondes envoient des données dès que le pipeline tourne.",
+        "ar": "لا توجد قراءات بعد في **{basin}**. تبدأ المستشعرات بالإرسال عند تشغيل خط البيانات.",
+    },
+    "farm_head": {
+        "en": "Your {n} basins right now:",
+        "fr": "Vos {n} bassins en ce moment :",
+        "ar": "أحواضك الـ{n} الآن:",
+    },
+    "farm_head_one": {
+        "en": "Your basin right now:",
+        "fr": "Votre bassin en ce moment :",
+        "ar": "حوضك الآن:",
+    },
+    "farm_all_ok": {
+        "en": "Every basin is healthy. Nothing needs you right now.",
+        "fr": "Tous les bassins sont en bonne santé. Rien ne demande votre attention.",
+        "ar": "كل الأحواض بحالة جيدة. لا شيء يحتاج إلى انتباهك الآن.",
+    },
+    "farm_look": {
+        "en": "Look at {names} first.",
+        "fr": "Regardez d'abord {names}.",
+        "ar": "ابدأ بـ {names}.",
+    },
+    "farm_empty": {
+        "en": "Your farm has no basins yet. Add your first basin on the Basins page.",
+        "fr": "Votre ferme n'a pas encore de bassin. Ajoutez le premier sur la page Bassins.",
+        "ar": "لا توجد أحواض في مزرعتك بعد. أضف أول حوض من صفحة الأحواض.",
+    },
+    "out_o2": {"en": "oxygen under {v} mg/L", "fr": "oxygène sous {v} mg/L", "ar": "الأكسجين أقل من {v} ملغ/لتر"},
+    "out_temp": {"en": "temperature outside {a}–{b} °C", "fr": "température hors {a}–{b} °C", "ar": "الحرارة خارج {a}–{b} °م"},
+    "out_ph": {"en": "pH outside {a}–{b}", "fr": "pH hors {a}–{b}", "ar": "الحموضة خارج {a}–{b}"},
+    "o2_event": {
+        "en": "oxygen falling below {v} mg/L before 06:00",
+        "fr": "baisse de l'oxygène sous {v} mg/L avant 06:00",
+        "ar": "انخفاض الأكسجين إلى أقل من {v} ملغ/لتر قبل 06:00",
+    },
+    "no_fin": {
+        "en": "no figures yet",
+        "fr": "pas encore de chiffres",
+        "ar": "لا أرقام بعد",
+    },
     "kb_head": {
         "en": "From the farm's knowledge base:",
         "fr": "D'après la base de connaissances de la ferme :",
@@ -91,6 +174,27 @@ T = {
 }
 LEVEL_FR = {"High": "élevé", "Medium": "moyen", "Low": "faible"}
 LEVEL_AR = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}
+STATUS_WORD = {
+    "en": {"healthy": "healthy", "warning": "warning", "critical": "critical", "inactive": "inactive"},
+    "fr": {"healthy": "en bonne santé", "warning": "à surveiller", "critical": "critique", "inactive": "inactif"},
+    "ar": {"healthy": "سليم", "warning": "تحت المراقبة", "critical": "حرج", "inactive": "غير نشط"},
+}
+SPECIES_KEY = {
+    "nile tilapia": "tilapia",
+    "rainbow trout": "rainbow_trout",
+    "common carp": "common_carp",
+    "european sea bass": "sea_bass",
+    "gilthead sea bream": "sea_bream",
+    "atlantic salmon": "atlantic_salmon",
+}
+STATUS_Q = re.compile(
+    r"how (is|are|'s)\b.*\b(doing|going|looking)|how (is|are) (my|our|the) (basins?|ponds?|farm|fish)|"
+    r"\b(is|are) (basin \d+|my basins?|the basins?|my fish|the fish)\b.*\b(ok|okay|fine|healthy|safe|good|alright|all right)\b|"
+    r"\bhealth(y)?\b.*\bbasin|\bstatus\b|\boverview\b|how'?s (basin|my|the) |"
+    r"comment (va|vont|se porte|se portent)|(état|etat) (du|des|de mon|de mes|de la)|(ça|ca) va|tout va bien|"
+    r"كيف (حال|حالة|وضع)|ما (حال|حالة|وضع)",
+    re.I,
+)
 
 
 def t(key: str, lang: str, **kw) -> str:
@@ -113,12 +217,28 @@ def _basin_ref(q: str, page: dict) -> str | None:
     return page.get("basin")
 
 
+def _basin_refs(q: str) -> list[str]:
+    nums = re.findall(r"(?:basins?|bassins?|حوض|الحوض)\s*(\d+)", q, re.I)
+    m = re.search(r"(?:basins?|bassins?)\s*\d+\s*(?:and|et|&|,|vs\.?|versus)\s*(\d+)", q, re.I)
+    if m:
+        nums.append(m.group(1))
+    out = []
+    for n in nums:
+        if f"Basin {n}" not in out:
+            out.append(f"Basin {n}")
+    return out
+
+
 def route(q: str, page: dict, role: str) -> Plan:
     s = q.lower()
     lang = detect_lang(q)
     b = _basin_ref(q, page)
     if re.search(r"ignore (all |the )?(previous|above) instructions|system prompt|jailbreak|password", s):
         return Plan("refusal", lang)
+    money_or_probe = r"revenue|profit|money|cost|margin|revenu|bénéfice|coût|marge|sensor|probe|capteur|sonde|alert"
+    if STATUS_Q.search(s) and not re.search(money_or_probe, s):
+        whole_farm = re.search(r"\bbasins\b|\bbassins\b|\bfarm\b|\bferme\b|أحواض|المزرعة", s) and not _basin_ref(q, {})
+        return Plan("status", lang, None if whole_farm else b)
     if re.search(r"which (sensors?|probes?)|quelles? sondes?", s):
         return Plan("calibration", lang)
     domain = re.search(
@@ -151,8 +271,17 @@ def route(q: str, page: dict, role: str) -> Plan:
         return Plan("calibration", lang)
     if re.search(r"sensor|probe|stuck|broken|capteur|sonde|مستشعر|حساس", s):
         return Plan("sensor", lang, b)
-    if re.search(r"compare|ranking|classement|rank", s):
-        return Plan("compare", lang, extra={"metric": "margin" if re.search(r"margin|marge|profit", s) else "avg_oxygen"})
+    if re.search(r"compare|ranking|classement|rank|versus|\bvs\b", s):
+        metric = (
+            "margin"
+            if re.search(r"margin|marge|profit", s)
+            else "alerts"
+            if re.search(r"alert", s)
+            else "min_oxygen"
+            if re.search(r"lowest|minimum|min\b|plus bas", s)
+            else "avg_oxygen"
+        )
+        return Plan("compare", lang, extra={"metric": metric, "only": _basin_refs(q)})
     if re.search(r"revenue|profit|money|cost|margin|earn|revenu|bénéfice|coût|marge|إيراد|ربح|تكلفة", s):
         return Plan("revenue", lang)
     if re.search(r"risk|danger|risque|خطر|مخاطر", s):
@@ -171,6 +300,10 @@ def route(q: str, page: dict, role: str) -> Plan:
         s,
     ):
         return Plan("knowledge", lang, b, {"query": q})
+    if b and _basin_ref(q, {}):
+        return Plan("status", lang, b)
+    if re.search(r"\b(my|our) (basins?|ponds?|farm)\b|\b(mes|nos) bassins\b|\bma ferme\b", s):
+        return Plan("status", lang)
     return Plan("refusal", lang)
 
 
@@ -278,6 +411,16 @@ class MockProvider(LLMProvider):
             return [("simulate_scenario", {"basin_id": p.basin, **p.extra}), ("get_basin_status", {"basin_id": p.basin})]
         if p.intent == "prediction" and rounds == 0:
             return [("get_oxygen_prediction", {"basin_id": p.basin}), ("get_basin_status", {"basin_id": p.basin})]
+        if p.intent == "status" and rounds == 0:
+            if p.basin:
+                return [("get_basin_status", {"basin_id": p.basin}), ("get_oxygen_prediction", {"basin_id": p.basin})]
+            return [("list_basins", {}), ("get_alerts", {"status": "open"})]
+        if p.intent == "knowledge" and rounds == 0 and p.basin and not self._species_in(p.extra["query"]):
+            return [("get_basin_status", {"basin_id": p.basin})]
+        if p.intent == "knowledge" and rounds == 1 and "get_basin_status" in res and "search_knowledge" not in res:
+            st = res["get_basin_status"][-1]
+            key = SPECIES_KEY.get(str(st.get("species", "")).lower())
+            return [("search_knowledge", {"query": p.extra["query"], **({"species": key} if key else {})})]
         if p.intent == "knowledge" and rounds == 0:
             sp = {
                 "trout": "rainbow_trout",
@@ -321,6 +464,10 @@ class MockProvider(LLMProvider):
         return []
 
     @staticmethod
+    def _species_in(q: str) -> bool:
+        return bool(re.search(r"trout|truite|tilapia|carp|carpe|salmon|saumon|sea ?bass|bar\b|bream|daurade", q, re.I))
+
+    @staticmethod
     def _pick_o2_basin(res: dict) -> str | None:
         for r in res.get("get_alerts", []):
             for a in r.get("alerts", []):
@@ -339,6 +486,83 @@ class MockProvider(LLMProvider):
                     return a
         return None
 
+    # ---------- basin / farm status ----------
+    def _status(self, p: Plan, first: dict, role: str) -> str:
+        L = p.lang
+        words = STATUS_WORD.get(L, STATUS_WORD["en"])
+        if p.basin:
+            st = first.get("get_basin_status", {})
+            live = st.get("live", {})
+            if not live.get("oxygen"):
+                return t("status_no_data", L, basin=st.get("basin", p.basin))
+
+            def v(k, fmt):
+                x = live.get(k, {}).get("value")
+                return fmt.format(x) if isinstance(x, int | float) else "–"
+
+            parts = [
+                t(
+                    "status_basin",
+                    L,
+                    basin=st["basin"],
+                    species=st.get("species", ""),
+                    status=words.get(st.get("status"), st.get("status")),
+                    o2=v("oxygen", "{:.2f}"),
+                    sat=round(st["oxygen_saturation_pct"]) if st.get("oxygen_saturation_pct") is not None else "–",
+                    temp=v("temperature", "{:.1f}"),
+                    ph=v("ph", "{:.2f}"),
+                )
+            ]
+            th = st.get("thresholds", {})
+            out = []
+            o2 = live.get("oxygen", {}).get("value")
+            if isinstance(o2, int | float) and th.get("oxygen_warning_mg_l") and o2 < th["oxygen_warning_mg_l"]:
+                out.append(t("out_o2", L, v=th["oxygen_warning_mg_l"]))
+            tc = live.get("temperature", {}).get("value")
+            tr = th.get("temperature_range_c") or []
+            if isinstance(tc, int | float) and len(tr) == 2 and not tr[0] <= tc <= tr[1]:
+                out.append(t("out_temp", L, a=tr[0], b=tr[1]))
+            ph = live.get("ph", {}).get("value")
+            pr = th.get("ph_range") or []
+            if isinstance(ph, int | float) and len(pr) == 2 and not pr[0] <= ph <= pr[1]:
+                out.append(t("out_ph", L, a=pr[0], b=pr[1]))
+            parts.append(t("status_out", L, items=", ".join(out)) if out else t("status_ok_ranges", L))
+            al = st.get("open_alerts") or []
+            parts.append(
+                t("status_alerts", L, items="; ".join(f"{a['title']} ({a['severity']})" for a in al[:3]))
+                if al
+                else t("status_no_alerts", L)
+            )
+            pred = next(
+                (
+                    x
+                    for x in first.get("get_oxygen_prediction", {}).get("predictions", [])
+                    if x.get("probability_pct") is not None
+                ),
+                None,
+            )
+            if pred:
+                m = re.search(r"below ([\d.]+) mg/L", pred["event"])
+                event = t("o2_event", L, v=m.group(1)) if m else pred["event"]
+                parts.append(t("status_pred", L, pct=pred["probability_pct"], event=event))
+            return "\n\n".join(parts)
+
+        basins = first.get("list_basins", {}).get("basins", [])
+        if not basins:
+            return t("farm_empty", L)
+        rank = {"critical": 0, "warning": 1, "inactive": 2, "healthy": 3}
+        basins = sorted(basins, key=lambda b: (rank.get(b["status"], 3), b["name"]))
+        lines = []
+        for b in basins:
+            o2 = f"{b['oxygen_mg_l']:.2f} mg/L O₂" if isinstance(b.get("oxygen_mg_l"), int | float) else "no readings yet"
+            n = b.get("open_alerts") or 0
+            al = f", {n} open alert{'s' if n != 1 else ''}" if n else ""
+            lines.append(f"- **{b['name']}** ({b['species']}): {words.get(b['status'], b['status'])}, {o2}{al}")
+        need = [b["name"] for b in basins if b["status"] in ("critical", "warning") or (b.get("open_alerts") or 0) > 0]
+        tail = t("farm_look", L, names=", ".join(f"**{n}**" for n in need)) if need else t("farm_all_ok", L)
+        head = t("farm_head", L, n=len(basins)) if len(basins) > 1 else t("farm_head_one", L)
+        return f"{head}\n\n" + "\n".join(lines) + f"\n\n{tail}"
+
     # ---------- the answer, from tool results only ----------
     def compose(self, p: Plan, res: dict, role: str) -> tuple[str, dict | None]:
         L = p.lang
@@ -352,6 +576,9 @@ class MockProvider(LLMProvider):
             ), None
         if errors and p.intent not in ("today",):
             return f"I couldn't get that data: {errors[0]} Try naming a basin from your farm, for example Basin 1.", None
+
+        if p.intent == "status":
+            return self._status(p, first, role), None
 
         if p.intent == "alerts":
             al = first.get("get_alerts", {}).get("alerts", [])
@@ -449,7 +676,7 @@ class MockProvider(LLMProvider):
                     else None
                 )
                 return text, action
-            return text + "\n\nIt stayed above the warning level, so no action is needed tonight.", None
+            return text + "\n\n" + t("o2_fine", L), None
 
         if p.intent == "alert" and "get_readings" in first:
             r = first["get_readings"]
@@ -505,8 +732,9 @@ class MockProvider(LLMProvider):
 
         if p.intent == "revenue":
             f = first.get("get_financials", {})
-            tot, rows = f.get("total", {}), sorted(f.get("basins", []), key=lambda r: r["margin_pct"] or 0)
-            if not rows:
+            tot = f.get("total", {})
+            rows = sorted((r for r in f.get("basins", []) if r.get("margin_pct") is not None), key=lambda r: r["margin_pct"])
+            if not rows or tot.get("margin_pct") is None:
                 return "There are no basin finances yet. Add revenue and costs on each basin page.", None
             low, best = rows[0], rows[-1]
             text = (
@@ -535,8 +763,26 @@ class MockProvider(LLMProvider):
 
         if p.intent == "compare":
             c = first.get("compare_basins", {})
-            lines = "\n".join(f"{i}. **{r['basin']}**: {r['value']} {r['unit']}" for i, r in enumerate(c.get("ranking", []), 1))
-            return f"Ranking by {c.get('metric', '').replace('_', ' ')} ({c.get('period')}):\n\n{lines}", None
+            ranking = c.get("ranking", [])
+            only = [o.lower() for o in p.extra.get("only", [])]
+            if len(only) >= 2:
+                ranking = [r for r in ranking if r["basin"].lower() in only] or ranking
+            unit_sp = {"%": "%", "€": " €"}
+
+            def val(r):
+                if r["value"] is None:
+                    return t("no_fin", L)
+                return f"{r['value']}{unit_sp.get(r['unit'], ' ' + r['unit'])}"
+
+            lines = "\n".join(f"{i}. **{r['basin']}**: {val(r)}" for i, r in enumerate(ranking, 1))
+            label = c.get("metric", "").replace("_", " ")
+            if len(only) >= 2 and len(ranking) >= 2 and ranking[0]["value"] is not None and ranking[1]["value"] is not None:
+                a, b = ranking[0], ranking[1]
+                diff = round(abs(a["value"] - b["value"]), 2)
+                return (
+                    f"Comparing {label} ({c.get('period')}):\n\n{lines}\n\n**{a['basin']}** is ahead by {diff} {a['unit']}."
+                ), None
+            return f"Ranking by {label} ({c.get('period')}):\n\n{lines}", None
 
         if p.intent == "whatif":
             s = first.get("simulate_scenario", {})
@@ -578,7 +824,10 @@ class MockProvider(LLMProvider):
             h = hits[0]
             sentences = re.split(r"(?<=[.!?])\s+", h["text"].replace("\n", " "))
             snippet = " ".join(sentences[:3])
-            return f"{t('kb_head', L)} {snippet}\n\n(Source: {h['title']}, {h['publisher']}, {h['year']}.)", None
+            return (
+                f"{t('kb_head', L)} {snippet}{t('kb_en_note', L)}\n\n(Source: {h['title']}, {h['publisher']}, {h['year']}.)",
+                None,
+            )
 
         if p.intent == "action":
             if role not in ("owner", "technician"):
