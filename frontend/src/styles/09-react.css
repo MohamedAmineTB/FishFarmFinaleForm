@@ -37,3 +37,25 @@
   .panel-ai { position: static !important; transform: none !important; visibility: visible !important; width: auto !important; box-shadow: none !important; }
   .ai-body { overflow: visible !important; }
 }
+
+/* Phone menu: every page visible in a two-row grid (no sideways scrolling), sign-out stays on screen */
+@media (max-width:820px){
+  .side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;overflow:visible}
+  .side .brand{grid-column:1}
+  .side .side-foot{grid-column:2;grid-row:1;margin:0}
+  .side nav{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .side nav button{justify-content:center;padding:8px 6px;font-size:12.5px;white-space:normal;text-align:center;min-height:40px}
+  .side nav button .lbl{gap:6px;min-width:0}
+  .side nav button{gap:6px}
+  .side nav .count{font-size:10px;padding:0 6px}
+}
+@media (max-width:380px){
+  .side nav button svg{display:none}
+}
+
+/* Website menu on small screens: keep the Sign in link */
+@media (max-width:900px){
+  .nav-links{display:flex;gap:0}
+  .nav-links a:not(.nav-signin){display:none}
+  .nav-signin{white-space:nowrap}
+}
