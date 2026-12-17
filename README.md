@@ -2,10 +2,10 @@
 
 **Smart water · smarter farming.** Real-time water-quality monitoring, alerts and decision support for fish farms.
 
-**[▶ Live demo](LIVE_LINK)** · [Watch the video](docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
+**[▶ Live demo](LIVE_LINK)** · [Watch the video](https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
 
 <p align="center">
-  <a href="docs/fishfarm-video.mp4">
+  <a href="https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4">
     <img src="docs/fishfarm-video-poster.jpg" alt="FishFarm video: every basin, every 6 seconds. Click to play." width="300">
   </a>
   <br>
