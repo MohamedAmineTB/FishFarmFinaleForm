@@ -24,7 +24,7 @@ ml/artifacts/*.joblib
 frontend/.vite/
 *.tsbuildinfo
 
-# AI tool files, planning and notes (only README.md is documentation)
+# local notes and editor files (only README.md is documentation)
 CLAUDE.md
 AGENTS.md
 .claude/
