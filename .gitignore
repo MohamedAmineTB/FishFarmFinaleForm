@@ -23,3 +23,20 @@ ml/artifacts/*.joblib
 # build caches
 frontend/.vite/
 *.tsbuildinfo
+
+# AI tool files, planning and notes (only README.md is documentation)
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.cursorrules
+BUILD_PROMPT.md
+/docs/**/*.md
+*TODO*.md
+*todo*.md
+*NOTES*.md
+*notes*.md
+*PLAN*.md
+*plan*.md
+DECISIONS.md
+GAP_ANALYSIS.md

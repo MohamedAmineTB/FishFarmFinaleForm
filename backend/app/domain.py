@@ -128,7 +128,7 @@ def _gt(v, lim):
 
 
 def basin_status(th: Thresholds, live: dict, has_open_non_low_alert: bool) -> str:
-    """Python mirror of the SQL function ff_basin_status (DESIGN_SPEC §5)."""
+    """Python mirror of the SQL function ff_basin_status."""
     d, t, p = live.get("do"), live.get("temp"), live.get("ph")
     if _lt(d, th.do_crit) or (th.temp_max is not None and _gt(t, th.temp_max + 2)):
         return "critical"

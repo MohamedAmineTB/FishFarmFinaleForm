@@ -2,7 +2,7 @@
 
 **Smart water · smarter farming.** Real-time water-quality monitoring, alerts and decision support for fish farms.
 
-**[▶ Live demo](LIVE_LINK)** · [Watch the video](docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally) · [How it works](docs/HOW_IT_WORKS.md)
+**[▶ Live demo](LIVE_LINK)** · [Watch the video](docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
 
 <p align="center">
   <a href="docs/fishfarm-video.mp4">
@@ -246,5 +246,4 @@ hit@4, out-of-scope refusals, approval for actions, forbidden content and answer
 
 ## Learn more
 
-[How it works](docs/HOW_IT_WORKS.md) · [Design decisions](docs/DECISIONS.md) · [Visual check](docs/VISUAL_CHECK.md) ·
-[Machine learning](ml/README.md)
+[Machine learning details](ml/README.md) · [Evaluation results](evals/results.json) · [Golden test set](evals/golden.jsonl)
