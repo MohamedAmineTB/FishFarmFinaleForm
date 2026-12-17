@@ -1,4 +1,4 @@
-/* Website (landing page). Ported unchanged from docs/design-reference.html (lines 43-162). */
+/* Website (landing page). */
 /* shared */
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--aqua);color:#123a3a;letter-spacing:.01em}
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(46,155,111,.18)}

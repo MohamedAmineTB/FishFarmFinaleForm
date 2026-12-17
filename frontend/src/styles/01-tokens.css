@@ -1,4 +1,4 @@
-/* Design tokens and base rules. Ported unchanged from docs/design-reference.html (lines 12-42). */
+/* Design tokens and base rules. */
 /* Layout idea: a bright surface world on top, the basin's water underneath —
    every section dives a little deeper, ending in the pre-dawn night shift. */
 :root{

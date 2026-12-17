@@ -1,4 +1,4 @@
-/* Sign-in pages. Ported unchanged from docs/design-reference.html (lines 325-358). */
+/* Sign-in pages. */
 /* ============ AUTH ============ */
 .auth{position:fixed;inset:0;z-index:90;display:none;grid-template-columns:1.05fr 1fr;background:var(--paper)}
 html.in-auth .auth{display:grid}

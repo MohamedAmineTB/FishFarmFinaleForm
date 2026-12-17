@@ -1,4 +1,4 @@
-/* v4: light floating sidebar, simpler home, check-offs (wins over earlier rules). Ported unchanged from docs/design-reference.html (lines 545-629). */
+/* v4: light floating sidebar, simpler home, check-offs (wins over earlier rules). */
 /* ============ v4: light floating sidebar, simpler home, check-offs ============ */
 .app{background:#eef5f2;grid-template-columns:272px 1fr}
 .side{margin:12px 0 12px 12px;height:calc(100vh - 24px);border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(15,58,66,.06),0 12px 32px rgba(15,58,66,.07);padding:18px 14px;gap:16px}

@@ -1,4 +1,4 @@
-// Visual check: captures the same 36 states as docs/screenshots into docs/screenshots-build/.
+// Captures 36 app states (desktop and phone) into docs/screenshots/ for the README.
 // Usage: node scripts/capture.mjs [filter]   (needs the API, the pipeline and the dev server running,
 // and a freshly seeded demo farm: python -m app.seed --reset)
 import { chromium } from '@playwright/test';
@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:5173';
-const OUT = resolve(import.meta.dirname, '../../docs/screenshots-build');
+const OUT = resolve(import.meta.dirname, '../../docs/screenshots');
 mkdirSync(OUT, { recursive: true });
 const only = process.argv[2];
 

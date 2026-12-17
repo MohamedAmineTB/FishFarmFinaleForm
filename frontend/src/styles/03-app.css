@@ -1,4 +1,4 @@
-/* App: tiles, badges, tables, forms, modal, toast, assistant panel. Ported unchanged from docs/design-reference.html (lines 163-324). */
+/* App: tiles, badges, tables, forms, modal, toast, assistant panel. */
 /* ============ DEMO APP ============ */
 .app{position:fixed;inset:0;z-index:100;display:none;grid-template-columns:248px 1fr;background:#f3f7f5;font-size:14px}
 .side{background:var(--ink);color:#cfe1dc;display:flex;flex-direction:column;gap:18px;padding:18px 14px;overflow-y:auto}

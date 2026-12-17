@@ -1,4 +1,4 @@
-/* Responsive rules. Ported unchanged from docs/design-reference.html (lines 630-680). */
+/* Responsive rules. */
 /* responsive */
 @media (max-width:900px){
   .nav{gap:18px}.nav-links{display:none}

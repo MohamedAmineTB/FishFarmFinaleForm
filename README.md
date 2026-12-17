@@ -1,5 +1,7 @@
 # FishFarm
 
+[![CI](https://github.com/MohamedAmineTB/FishFarmFinaleForm/actions/workflows/ci.yml/badge.svg)](https://github.com/MohamedAmineTB/FishFarmFinaleForm/actions/workflows/ci.yml)
+
 **Smart water · smarter farming.** Real-time water-quality monitoring, alerts and decision support for fish farms.
 
 **[▶ Live demo](https://fishfarm-aq15.onrender.com)** · [Watch the video](https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
@@ -65,7 +67,7 @@ evening whether oxygen will fall below the safe level before dawn, so the farmer
 
 | Owner overview | Basin detail | Farm assistant | Phone |
 |---|---|---|---|
-| ![Owner overview](docs/screenshots-build/10-owner-overview.png) | ![Basin detail](docs/screenshots-build/12-owner-basin-detail-oxygen.png) | ![Assistant](docs/screenshots-build/26-assistant-answer-with-chart.png) | ![Phone](docs/screenshots-build/52-mobile-owner-overview.png) |
+| ![Owner overview](docs/screenshots/10-owner-overview.png) | ![Basin detail](docs/screenshots/12-owner-basin-detail-oxygen.png) | ![Assistant](docs/screenshots/26-assistant-answer-with-chart.png) | ![Phone](docs/screenshots/52-mobile-owner-overview.png) |
 
 ## Tech stack
 
@@ -217,10 +219,12 @@ result.
   feedback, follow-up suggestions, conversation history, voice input, PDF export, English / French / Arabic, and an
   emergency banner when a basin is critical.
 
-**Evaluation.** A golden test set in [`evals/golden.jsonl`](evals/golden.jsonl) runs in CI in demo mode. The last
-recorded run ([`evals/results.json`](evals/results.json), 44 cases at the time) scored 1.00 on tool choice, retrieval
-hit@4, out-of-scope refusals, approval for actions, forbidden content and answer language, and 0.95 on number grounding
-(every number in an answer must appear in that turn's tool results).
+**Evaluation.** A golden test set of 48 cases in [`evals/golden.jsonl`](evals/golden.jsonl) runs in CI in demo mode.
+The build fails if tool choice falls below 0.95, retrieval hit@4 or number grounding below 0.85, or if any refusal,
+approval or forbidden-content case fails. The saved report ([`evals/results.json`](evals/results.json), from a run of
+the first 44 cases) scored 1.00 on tool choice, retrieval hit@4, out-of-scope refusals, approval for actions, forbidden
+content and answer language, and 0.95 on number grounding (every number in an answer must appear in that turn's tool
+results).
 
 ## Security
 

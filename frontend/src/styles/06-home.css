@@ -1,4 +1,4 @@
-/* Home screens (owner / worker / technician). Ported unchanged from docs/design-reference.html (lines 489-544). */
+/* Home screens (owner / worker / technician). */
 /* ============ HOME SCREENS (owner / worker / technician) ============ */
 .home-hero{position:relative;margin:-24px -28px 0;height:clamp(460px,62vh,600px);overflow:hidden;background:linear-gradient(#ffffff 0,#f4faf8 40%,#e9f4f0 100%);border-bottom:1px solid var(--line)}
 .home-media{position:absolute;left:0;right:0;bottom:0;height:60%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}

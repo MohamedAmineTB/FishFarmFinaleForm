@@ -1,4 +1,4 @@
-/* App shell extras: topbar, bell, gauges, tank, sheet. Ported unchanged from docs/design-reference.html (lines 359-488). */
+/* App shell extras: topbar, bell, gauges, tank, sheet. */
 /* ============ APP SHELL EXTRAS ============ */
 html.in-app .app{display:grid}
 .side nav button .lbl{display:flex;align-items:center;gap:10px}
