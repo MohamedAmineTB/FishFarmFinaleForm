@@ -296,7 +296,7 @@ CREATE FUNCTION ff_num(v double precision, keep_one boolean DEFAULT false) RETUR
   SELECT CASE WHEN keep_one THEN to_char(round(v::numeric, 1), 'FM9990.0') ELSE trim_scale(round(v::numeric, 1))::text END
 $$;
 
--- Basin status from the latest probe values, the species thresholds and open alerts (DESIGN_SPEC §5)
+-- Basin status from the latest probe values, the species thresholds and open alerts
 CREATE FUNCTION ff_basin_status(p_basin uuid) RETURNS basin_status LANGUAGE plpgsql STABLE AS $$
 DECLARE
   sp text; v_do double precision; v_t double precision; v_ph double precision;

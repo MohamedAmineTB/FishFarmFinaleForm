@@ -1,0 +1,16 @@
+# Free hosting on Render: the whole FishFarm (database, API, pipeline, website) in one Docker service.
+# Render's free plan puts the service to sleep after 15 minutes without visits; the next visit wakes it
+# in about a minute and loads a fresh demo farm.
+services:
+  - type: web
+    name: fishfarm
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"

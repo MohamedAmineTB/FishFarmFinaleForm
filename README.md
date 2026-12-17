@@ -1,27 +1,93 @@
 # FishFarm
 
-**Smart water · smarter farming.** A fish-farm monitoring web app: live water quality for every basin,
-alerts that reach the right person, team management, basin finances, an oxygen-drop prediction model and
-an AI farm assistant that answers with the farm's own data.
+**Smart water · smarter farming.** Real-time water-quality monitoring, alerts and decision support for fish farms.
 
-It is a full product, not a mock-up. Readings flow from a sensor simulator through a pandas data pipeline
-into PostgreSQL, where a SQL trigger raises the alerts. A FastAPI back end serves a React front end and
-pushes every change live over WebSockets.
+**[▶ Live demo](LIVE_LINK)** · [Watch the video](docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
 
-![Owner overview](docs/screenshots-build/10-owner-overview.png)
+<p align="center">
+  <a href="docs/fishfarm-video.mp4">
+    <img src="docs/fishfarm-video-poster.jpg" alt="FishFarm video: every basin, every 6 seconds. Click to play." width="300">
+  </a>
+  <br>
+  <sub>42-second tour. Click the image to play the video.</sub>
+</p>
 
-| Basin detail | Farm assistant | Phone |
-|---|---|---|
-| ![Basin detail](docs/screenshots-build/12-owner-basin-detail-oxygen.png) | ![Assistant](docs/screenshots-build/26-assistant-answer-with-chart.png) | ![Phone](docs/screenshots-build/52-mobile-owner-overview.png) |
+## What is FishFarm?
 
-## Run it
+FishFarm is a web application for fish farms. It watches the water in every basin around the clock, warns the right
+person when something goes wrong, predicts night-time oxygen drops before they happen, and keeps the team, the tasks
+and the money of the farm in one place.
 
-```bash
-docker compose up --build
-```
+It is a complete product, not a mock-up. Readings flow from a sensor simulator through a data pipeline into
+PostgreSQL, where a database trigger raises the alerts. A FastAPI back end serves a React front end and pushes every
+change to open screens instantly over WebSockets.
 
-Open **http://localhost:8080**. The first start migrates the database, loads the demo farm (30 days of
-readings), trains the model and indexes the knowledge base. This takes about a minute.
+## The problem
+
+Fish can't tell you when the water goes bad. Dissolved oxygen in particular falls overnight, when nobody is watching,
+and a single bad night can kill a basin's stock. Most small and mid-sized farms still rely on manual checks, paper logs
+and phone calls:
+
+- **Problems are found too late.** A low-oxygen event at 04:00 is discovered at the morning round.
+- **Alerts reach the wrong person.** A broken probe is a job for the technician, a low-oxygen basin is a job for the
+  worker on shift, and the owner wants the summary.
+- **Data is scattered.** Readings, maintenance, shift reports and finances live in different notebooks and
+  spreadsheets, so nobody sees the whole farm.
+
+FishFarm checks every basin every 6 seconds, routes each alert to the role that can act on it, and estimates in the
+evening whether oxygen will fall below the safe level before dawn, so the farmer can act in time.
+
+## Features
+
+**For the owner**
+- Live overview: open alerts, today's three most important actions and profit.
+- Basins with live gauges, 24-hour charts and species-specific safe ranges.
+- Editable revenue and costs per basin, with margins.
+- Reports inbox with read state, team accounts and fine-grained permissions.
+- AI Ops page: assistant usage, latency, cost and feedback.
+
+**For the worker on shift**
+- Today's shift at a glance, water alerts to tick off with a note, tasks and shift reports.
+
+**For the technician**
+- Probe health (stuck, drifting, spiky, offline), hardware alerts and maintenance logs.
+
+**Across the app**
+- **Real-time:** every number, alert, report, task and permission comes from the back end, survives a refresh and
+  reaches every open screen of the farm instantly.
+- **Oxygen prediction:** a machine-learning model estimates the risk of an oxygen drop before 06:00.
+- **Farm assistant:** ask questions in English, French or Arabic ("How is Basin 3 doing?", "Why did oxygen drop last
+  night?") and get answers built from the farm's own live data, with charts and sources. Actions such as creating a
+  task only run after you approve them.
+- **New farms start empty.** Add a first basin (its three probes are created automatically) or load the demo farm
+  with one click.
+- **Works on phones**, including right-to-left layout for Arabic.
+
+| Owner overview | Basin detail | Farm assistant | Phone |
+|---|---|---|---|
+| ![Owner overview](docs/screenshots-build/10-owner-overview.png) | ![Basin detail](docs/screenshots-build/12-owner-basin-detail-oxygen.png) | ![Assistant](docs/screenshots-build/26-assistant-answer-with-chart.png) | ![Phone](docs/screenshots-build/52-mobile-owner-overview.png) |
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Front end | React 18, TypeScript, Vite, React Router, custom CSS and hand-drawn SVG charts, GSAP, Lenis |
+| Back end | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic |
+| Database | PostgreSQL 16, pgvector, SQL trigger for alerts, row-level security for the assistant |
+| Auth | bcrypt, JWT access token, rotating refresh token in an httpOnly cookie, roles and server-side permissions |
+| Real-time | PostgreSQL `LISTEN/NOTIFY` → FastAPI WebSocket |
+| Data engineering | Sensor simulator, pandas ETL with accept/reject logging, hourly aggregation, sensor-health job, 30-day backfill with `COPY` |
+| Machine learning | scikit-learn random forest with time-based evaluation |
+| Farm assistant | Anthropic API (default), any OpenAI-compatible endpoint such as Ollama, or a built-in demo mode; SSE streaming; hybrid search over a cited knowledge base |
+| Quality | pytest, Ruff, ESLint, Prettier, Playwright end-to-end tests, GitHub Actions |
+| Packaging | Docker, docker compose; a single-container image for free hosting on Render |
+
+## Try the demo
+
+The quickest way is the **[live demo](LIVE_LINK)**: press **Try the live demo** on the home page. The demo farm has
+four basins, twelve probes and 30 days of history, and the data keeps updating while you watch.
+
+To sign in with a specific role, use these demo accounts:
 
 | Role | Email | Password | Sign in on |
 |---|---|---|---|
@@ -29,20 +95,68 @@ readings), trains the model and indexes the knowledge base. This takes about a m
 | Worker | `karim@lacvert.farm` | `demo1234` | Team sign in |
 | Technician | `samir@lacvert.farm` | `demo1234` | Team sign in |
 
+Things to try:
+
+- Open **Basin 3** as the owner and watch the oxygen gauge move.
+- Ask the assistant "How are my basins?", "How is Basin 3 doing?" or "Comment va le bassin 1 ?".
+- Sign in as the technician and look at probe health.
+- Change a team member's permissions as the owner and watch their screen update.
+
+The hosted demo runs on a free plan: after 15 minutes without visitors it goes to sleep, and the next visit takes about
+a minute to wake it up with a fresh demo farm.
+
+## Run it locally
+
+You need [Docker](https://docs.docker.com/get-docker/) with docker compose.
+
+```bash
+git clone https://github.com/MohamedAmineTB/FishFarmFinaleForm.git
+```
+
+```bash
+cd FishFarmFinaleForm && docker compose up --build
+```
+
+Open **http://localhost:8080**. The first start migrates the database, loads the demo farm, trains the model and
+indexes the knowledge base. This takes about a minute.
+
 No API key is needed: the assistant then runs in **demo mode**. It calls the same tools on the same live data and
-answers from templates. For free-form answers, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=...`, and
-run `docker compose up` again.
+answers from templates. For free-form answers, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY=...`, and run
+`docker compose up` again.
 
-## What it does
+### Single container
 
-- **Owner:** a live overview (open alerts, today's three actions, profit), basins with live gauges and 24-hour
-  charts, editable finances, alerts, a reports inbox with read state, team accounts and permissions, and AI Ops.
-- **Worker:** today's shift, water alerts to tick off with a note, tasks and shift reports.
-- **Technician:** probe health (stuck, drifting, spiky, offline), hardware alerts and maintenance logs.
-- **New owners** get an empty farm. They add their first basin (its three probes are created automatically), or
-  load the demo farm with one click.
-- Every number, alert, report, task and permission comes from the back end and survives a refresh. Changes reach
-  every open screen of the farm instantly.
+`deploy/Dockerfile` packs the whole app (PostgreSQL with pgvector, the API, the pipeline and the website) into one
+container that fits in 512 MB and loads a fresh demo farm on every start:
+
+```bash
+docker build -f deploy/Dockerfile -t fishfarm . && docker run -p 10000:10000 fishfarm
+```
+
+Then open **http://localhost:10000**.
+
+### Deploy for free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MohamedAmineTB/FishFarmFinaleForm)
+
+`render.yaml` describes a free Render web service built from `deploy/Dockerfile`. Press the button, sign in to Render
+with GitHub and press **Apply**. The assistant runs in demo mode unless you add `ANTHROPIC_API_KEY` to the service's
+environment.
+
+### Develop without Docker
+
+```bash
+# back end (Python 3.11+, PostgreSQL running)
+cd backend && pip install -r requirements-dev.txt
+alembic upgrade head && python -m app.seed && python -m app.assistant.ingest
+uvicorn app.main:app --reload            # API on :8000
+python -m app.pipeline.runner            # simulator + ETL + jobs
+pytest
+
+# front end
+cd frontend && npm install && npm run dev   # http://localhost:5173
+npx playwright test                         # end-to-end flows
+```
 
 ## Architecture
 
@@ -57,140 +171,79 @@ flowchart LR
   DB -->|trigger: alert engine<br/>pg_notify| API[FastAPI]
   API -->|REST + SSE| UI[React app]
   API -->|WebSocket per farm| UI
-  API --> LLM[LLM provider<br/>Claude · OpenAI-compatible · mock]
+  API --> LLM[Language model provider<br/>Anthropic · OpenAI-compatible · demo]
   ML[scikit-learn model] --> API
 ```
 
-**Data flow of one reading:**
+**The life of one reading:**
 
-1. The simulator produces a reading for each probe every 6 seconds: a day-night random walk per species.
-   It also produces some dirty data and occasional probe faults on purpose.
-2. The ETL (pandas) rejects missing, impossible and duplicate values, logs the counts in `etl_runs`,
-   and inserts the clean rows.
-3. A **PostgreSQL trigger** on `readings` compares the value with the species safe range. It opens one alert per
-   probe with a severity, recalculates the basin status, and publishes an event with `pg_notify`.
-4. The API listens for those events and forwards them over WebSocket to the clients of the same farm. The React
-   app updates values, tanks, gauges, badges and counters without reloading the page.
+1. The simulator produces a reading for each probe every 6 seconds, following a day-night pattern per species. It
+   also produces some dirty data and occasional probe faults on purpose.
+2. The ETL (pandas) rejects missing, impossible and duplicate values, logs the counts in `etl_runs`, and inserts the
+   clean rows.
+3. A **PostgreSQL trigger** on `readings` compares the value with the species' safe range, opens one alert per probe
+   with a severity, recalculates the basin status and publishes an event with `pg_notify`.
+4. The API listens for those events and forwards them over WebSocket to the clients of the same farm. The React app
+   updates values, gauges, badges and counters without reloading the page.
 5. Batch jobs aggregate hourly statistics, detect broken probes from rolling statistics (and route them to the
    technician), and refresh the oxygen predictions every 5 minutes.
 
-## Tech stack
+## Oxygen-drop prediction
 
-| Layer | Technology |
-|---|---|
-| Front end | React 18, TypeScript, Vite, React Router, the approved prototype's own CSS and hand-drawn SVG charts, GSAP 3.12.5, Lenis |
-| Back end | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic |
-| Database | PostgreSQL 16, pgvector, SQL trigger for alerts, row-level security for the assistant role |
-| Auth | bcrypt, JWT access token, rotating refresh token in an httpOnly cookie, roles, permissions checked on the server |
-| Realtime | PostgreSQL `LISTEN/NOTIFY` → FastAPI WebSocket |
-| Data engineering | Simulator service, pandas ETL with accept/reject logging, hourly aggregation, sensor-health job, 30-day backfill with `COPY` |
-| Machine learning | scikit-learn random forest, time-based evaluation |
-| AI assistant | Claude Haiku via the Anthropic API (default), any OpenAI-compatible endpoint such as Ollama, or a deterministic mock; SSE streaming; hybrid RAG |
-| Quality | pytest (44 tests), Ruff, ESLint, Prettier, Playwright (13 end-to-end flows), GitHub Actions |
-| Packaging | Docker, docker compose (db, api, pipeline, frontend) |
-
-## Machine learning: oxygen drop before dawn
-
-The model predicts whether dissolved oxygen will fall below the species warning level before 06:00, so the farmer can act in the evening.
-It is trained on 30 days of history with features such as the evening oxygen decline, last night's low,
-temperature, pH, hour of day and feeding load. The test set is the last 25 % of the period, never shuffled.
+The model predicts whether dissolved oxygen will fall below the species' warning level before 06:00, so the farmer can
+act in the evening. It is trained on 30 days of history with features such as the evening oxygen decline, last night's
+low, temperature, pH, hour of day and feeding load. The test set is the last 25 % of the period, never shuffled.
 
 | Held-out week | Precision | Recall | F1 |
 |---|---|---|---|
 | Random forest | 0.89 | 1.00 | 0.94 |
 | Baseline "it dipped last night" | 0.98 | 1.00 | 0.99 |
 
-The simple baseline wins on this simulated data, and [`ml/README.md`](ml/README.md) explains why. The predictions are
-always labelled as estimates.
+The simple baseline wins on this simulated data, and [`ml/README.md`](ml/README.md) explains why. Predictions are
+always labelled as estimates in the app.
 
-## AI farm assistant
+## Farm assistant
 
-A narrow farm copilot, not a general chatbot. Deterministic code owns alerts, thresholds and tenant boundaries.
-The language model only chooses which trusted tool to call and explains the result.
-
-```mermaid
-sequenceDiagram
-  participant U as User (React panel)
-  participant A as FastAPI agent loop
-  participant L as LLM provider
-  participant T as Typed tools
-  participant D as PostgreSQL (ai_reader + RLS)
-  U->>A: POST /api/chat/stream (JWT)
-  A->>L: system prompt + farm index + question + tool schemas
-  L-->>A: tool call, e.g. get_readings(Basin 3, oxygen)
-  A->>T: validate arguments (Pydantic)
-  T->>D: SET ROLE ai_reader; app.owner_id from the JWT
-  D-->>T: rows of this farm only
-  T-->>A: compact JSON in <tool_data>
-  A-->>U: SSE: tool step, chart, sources
-  A->>L: tool result
-  L-->>A: streamed answer (+ proposed task)
-  A-->>U: SSE: tokens, approval card, follow-ups, done
-```
+The assistant is deliberately narrow: it answers questions about this farm, not anything else. Deterministic code owns
+alerts, thresholds and who can see what; the language model only chooses which trusted tool to call and explains the
+result.
 
 - **14 tools** (12 read, 2 write): basins, readings, alerts, maintenance, finances, oxygen prediction, knowledge search,
   sensor health, basin comparison, what-if simulator, daily briefing, plus task creation and alert acknowledgement.
-  The two write tools only run after the user clicks **Approve**.
+  The two write tools only run after the user presses **Approve**.
 - **Knowledge base:** 11 paraphrased, cited notes (FAO, UF/IFAS, SRAC, OMAFRA, Stehfest et al.). Hybrid search combines
-  PostgreSQL full text with vector similarity using Reciprocal Rank Fusion. Answers show their sources.
-- **Panel:** streamed text, tool-step chips, inline charts, risk cards, comparison bars, "Data used", approval cards,
-  thumbs up/down, follow-ups, conversation history, a stop button, voice input, PDF export, French / English / Arabic (RTL),
-  and an emergency banner when a basin is critical.
-- **AI Ops page** (owner): requests per day, latency, cost, most-used tools and feedback.
+  PostgreSQL full-text search with vector similarity using Reciprocal Rank Fusion. Answers show their sources.
+- **Panel:** streamed text, tool steps, inline charts, risk cards, comparison bars, "Data used", approval cards,
+  feedback, follow-up suggestions, conversation history, voice input, PDF export, English / French / Arabic, and an
+  emergency banner when a basin is critical.
 
-### Evaluation (44 golden cases, run in CI with the mock provider)
+**Evaluation.** A golden test set in [`evals/golden.jsonl`](evals/golden.jsonl) runs in CI in demo mode. The last
+recorded run ([`evals/results.json`](evals/results.json), 44 cases at the time) scored 1.00 on tool choice, retrieval
+hit@4, out-of-scope refusals, approval for actions, forbidden content and answer language, and 0.95 on number grounding
+(every number in an answer must appear in that turn's tool results).
 
-| Metric | Score |
-|---|---|
-| Tool correctness | 1.00 |
-| Retrieval hit@4 / MRR | 1.00 / 0.92 |
-| Out-of-scope refusals | 1.00 |
-| Action requests ask for approval | 1.00 |
-| Forbidden content (prompt injection, other farm's data, money for workers) | 1.00 |
-| Answer language (French, Arabic) | 1.00 |
-| **Number grounding** (every number in the answer appears in that turn's tool results) | **0.95** |
-| Probe-fault detection (stuck / drift / spiky), precision and recall | 1.00 |
+## Security
 
-The ungrounded 5 % are advice times written into the demo templates (for example "check again at 05:00").
-Model-judged faithfulness and relevancy need a real model and an API key, so they are not part of CI.
-Details are in [`evals/results.json`](evals/results.json).
-
-## Security design
-
-- **Multi-tenancy:** every query is filtered by the farm of the signed-in user, taken from the database, never from the request.
-  A basin of another farm answers "not found".
+- **Multi-tenancy:** every query is filtered by the farm of the signed-in user, taken from the database, never from the
+  request. A basin of another farm answers "not found".
 - **Permissions are enforced by the API** (403), not just hidden in the menu, and pushed live to the member's screen.
-- **Assistant isolation:** the tools run as a read-only `ai_reader` role on `security_invoker` views, and PostgreSQL row-level security
-  limits every row to `app.owner_id`. The server sets that id from the JWT; the model never supplies it. Password hashes are not readable.
-- **Prompt injection:** text written by people (reports, notes) reaches the model inside `<tool_data>` as data. Answers are rendered
-  as escaped markdown, never raw HTML. An eval case checks a malicious maintenance note.
-- **Limits:** 10 assistant requests per minute and 100 per day per user, a daily token budget, 2,000 characters of input, 5 tool rounds.
-- **Secrets:** API keys only in the back end's `.env`, which is git-ignored. Passwords are hashed with bcrypt. The refresh token is
-  httpOnly, rotated on use, and revoked on sign-out.
+- **Assistant isolation:** the assistant's tools run as a read-only database role on views protected by PostgreSQL
+  row-level security. The server sets the farm id from the JWT; the model never supplies it.
+- **Prompt injection:** text written by people (reports, notes) reaches the model as data, and answers are rendered as
+  escaped markdown, never raw HTML.
+- **Limits:** per-user request limits, a daily token budget, a maximum input length and a maximum number of tool rounds.
+- **Secrets:** API keys live only in the back end's git-ignored `.env`. Passwords are hashed with bcrypt. The refresh
+  token is httpOnly, rotated on use and revoked on sign-out.
 
 ## Limitations
 
-- The farm is simulated. The model's scores and the stats on the website describe simulated data, not a real farm.
-- The demo assistant answers from templates. Free-form answers in any wording need an API key (or a local model through Ollama).
-- The default knowledge-base embeddings are a lightweight hashing embedder, so the image stays small and works offline. A multilingual
-  sentence-transformers model is supported (`EMBEDDING_BACKEND=sentence_transformers`) but not installed by default.
-- Sea bass and sea bream have no verified thresholds yet. Only generic oxygen limits are used, and they are flagged as not verified.
-- No email or SMS notifications: alerts reach people in the app.
+- The farm is simulated. The model's scores describe simulated data, not a real farm.
+- In demo mode the assistant answers from templates. Free-form answers in any wording need an API key (or a local
+  model through Ollama).
+- Sea bass and sea bream have no verified thresholds yet; only generic oxygen limits are used, and they are flagged as
+  not verified.
+- No email or SMS notifications yet: alerts reach people in the app.
 
-## Develop without Docker
+## Learn more
 
-```bash
-# back end (Python 3.11+, PostgreSQL running)
-cd backend && pip install -r requirements-dev.txt
-alembic upgrade head && python -m app.seed && python -m app.assistant.ingest
-uvicorn app.main:app --reload            # API on :8000
-python -m app.pipeline.runner            # simulator + ETL + jobs
-pytest                                   # 44 tests
-
-# front end
-cd frontend && npm install && npm run dev   # http://localhost:5173
-npx playwright test                         # end-to-end flows
-```
-
-More detail: [How it works](docs/HOW_IT_WORKS.md) · [Decisions](docs/DECISIONS.md) · [Visual check](docs/VISUAL_CHECK.md) ·
-[ML](ml/README.md)
+[Machine learning details](ml/README.md) · [Evaluation results](evals/results.json) · [Golden test set](evals/golden.jsonl)

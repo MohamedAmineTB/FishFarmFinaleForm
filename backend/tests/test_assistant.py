@@ -11,7 +11,7 @@ from app.db import session_scope
 from app.domain import do_saturation_pct, do_solubility, unionized_ammonia_fraction
 from app.models import User
 
-# ---------- chemistry (CHATBOT_UPGRADE §5) ----------
+# ---------- chemistry ----------
 
 
 def test_oxygen_solubility_table():

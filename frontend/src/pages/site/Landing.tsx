@@ -295,11 +295,12 @@ const GLASS: [number, number][] = [
   [89.5, 74],
   [86, 82],
 ];
+// Facts about how the demo farm runs, not results from a real farm.
 const CARDS = [
-  { small: 'Night oxygen dips flagged before dawn', to: 94, dec: 0, suf: '%' },
-  { small: 'Median time from alert to action', to: 4.2, dec: 1, suf: ' min' },
-  { small: 'Feed saved by skipping risky evening meals', to: 12, dec: 0, suf: '%' },
-  { small: 'Sensor uptime across 12 probes', to: 99.6, dec: 1, suf: '%' },
+  { small: 'Seconds between readings from each probe', to: 6, dec: 0, suf: '' },
+  { small: 'Probes across the 4 demo basins', to: 12, dec: 0, suf: '' },
+  { small: 'Days of history loaded in the demo', to: 30, dec: 0, suf: '' },
+  { small: 'Questions in the assistant test set', to: 48, dec: 0, suf: '' },
 ];
 
 export default function Landing() {
@@ -625,7 +626,9 @@ export default function Landing() {
               <a href="#assistant" onClick={scrollTo('#assistant')}>
                 Assistant
               </a>
-              <Link to="/owner-auth">Sign in</Link>
+              <Link className="nav-signin" to="/owner-auth">
+                Sign in
+              </Link>
             </div>
             <button className="btn" type="button" onClick={() => tryDemo()}>
               Try the live demo
@@ -713,7 +716,7 @@ export default function Landing() {
           <div className="stats-inner">
             <span className="pill reveal">
               <i />
-              Demo farm, last 30 days
+              How the demo farm runs
             </span>
             <h2 className="h2 split">
               <Words text="Every basin checked" />
