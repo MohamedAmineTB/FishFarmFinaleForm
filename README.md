@@ -2,7 +2,7 @@
 
 **Smart water · smarter farming.** Real-time water-quality monitoring, alerts and decision support for fish farms.
 
-**[▶ Live demo](LIVE_LINK)** · [Watch the video](https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
+**[▶ Live demo](https://fishfarm-aq15.onrender.com)** · [Watch the video](https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4) · [Run it locally](#run-it-locally)
 
 <p align="center">
   <a href="https://github.com/MohamedAmineTB/FishFarmFinaleForm/raw/main/docs/fishfarm-video.mp4">
@@ -84,7 +84,7 @@ evening whether oxygen will fall below the safe level before dawn, so the farmer
 
 ## Try the demo
 
-The quickest way is the **[live demo](LIVE_LINK)**: press **Try the live demo** on the home page. The demo farm has
+The quickest way is the **[live demo](https://fishfarm-aq15.onrender.com)**: press **Try the live demo** on the home page. The demo farm has
 four basins, twelve probes and 30 days of history, and the data keeps updating while you watch.
 
 To sign in with a specific role, use these demo accounts:
